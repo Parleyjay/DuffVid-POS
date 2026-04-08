@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 80px auto; text-align: center;">
+    <h2 style="margin-bottom: 20px;">Staff Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="text-align: left; margin-bottom: 15px;">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-blue" style="width: 100%; justify-content: center;">Enter Terminal</button>
+    </form>
+    {% if form.errors %}
+        <p style="color: var(--danger); margin-top: 15px; font-size: 14px;">Invalid username or password.</p>
+    {% endif %}
+</div>
+{% endblock %}

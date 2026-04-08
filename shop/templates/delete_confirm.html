@@ -1,0 +1,8 @@
+<div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+    <h2>Are you sure you want to delete "{{ product.name }}"?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background: #d9534f; color: white; padding: 10px; border: none; cursor: pointer;">Yes, Delete it</button>
+        <a href="{% url 'home' %}" style="margin-left: 15px; color: #666;">Cancel</a>
+    </form>
+</div>

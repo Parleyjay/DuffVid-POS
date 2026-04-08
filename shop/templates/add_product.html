@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 40px auto;">
+    <h1 style="margin-top:0">{% if edit_mode %}Update Product{% else %}New Product{% endif %}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <style>
+            form p { margin-bottom: 20px; }
+            label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; font-size: 14px; }
+            input, select { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        </style>
+        {{ form.as_p }}
+        
+        <div style="display: flex; gap: 10px; margin-top: 30px;">
+            <button type="submit" class="btn btn-blue" style="flex: 1; justify-content: center;">
+                Save Product
+            </button>
+            <a href="{% url 'home' %}" class="btn" style="background: #f1f5f9; color: #475569;">Cancel</a>
+        </div>
+    </form>
+
+    {% if edit_mode %}
+    <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
+        <h4 style="color: var(--danger)">Danger Zone</h4>
+        <p style="font-size: 12px; color: #64748b;">Deleting a product cannot be undone.</p>
+        <form action="{% url 'delete_product' form.instance.pk %}" method="POST" onsubmit="return confirm('Really delete this?')">
+            {% csrf_token %}
+            <button class="btn btn-red" style="width: 100%; justify-content: center;">Delete Product</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

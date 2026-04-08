@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Staff - DuffVid Mart{% endblock %}
+
+{% block content %}
+<style>
+    .user-card { 
+        background: white; padding: 30px; max-width: 400px; 
+        margin: 50px auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    }
+    form p { margin-bottom: 15px; }
+    form input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+    .helptext { font-size: 11px; color: #666; display: block; margin-top: 5px; }
+</style>
+
+<div class="user-card">
+    <h1>Add New Staff</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-blue" style="width: 100%; padding: 12px; margin-top: 10px;">
+            Create Account
+        </button>
+    </form>
+</div>
+{% endblock %}
